@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>מה בוער לכם במשכנתא? | אביב פבל, יועץ משכנתאות פרטי</title>
+<meta name="description" content="בחרו נושא, השאירו שם וטלפון, ואביב חוזר אליכם אישית לשיחת היכרות.">
+<meta name="robots" content="noindex, follow">
+<meta property="og:title" content="מה בוער לכם במשכנתא? | אביב פבל">
+<meta property="og:description" content="בחרו נושא, השאירו שם וטלפון, ואני חוזר אליכם אישית.">
+<meta property="og:image" content="https://avivfabel220601-sketch.github.io/assets/aviv-portrait.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect rx='20' width='100' height='100' fill='%230D3B5E'/><text x='50' y='68' text-anchor='middle' font-size='55'>🌱</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0D3B5E; --navy-rgb:13,59,94;
+  --teal:#0E7C67; --teal-fill:#1ABC9C; --teal-light:#9FE6D5;
+  --gold:#F0B25E;
+  --paper:#F3EFE5; --paper-deep:#E9E3D5; --card:#FFFDF8;
+  --line:rgba(13,59,94,0.12); --muted:rgba(13,59,94,0.68); --error:#B3261E;
+  --ease:cubic-bezier(.4,0,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Heebo',sans-serif;background:var(--paper);color:var(--navy);min-height:100vh;-webkit-font-smoothing:antialiased;line-height:1.5}
+.wrap{max-width:560px;margin:0 auto;padding:24px 16px 40px}
+.who{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+.who img{width:60px;height:60px;border-radius:50%;object-fit:cover;object-position:top center;background:var(--paper-deep);border:2px solid rgba(26,188,156,.45);box-shadow:0 6px 16px rgba(13,59,94,.15);flex-shrink:0}
+.who b{display:block;font-size:17px;font-weight:800}
+.who span{font-size:14px;color:var(--muted)}
+h1{font-size:clamp(28px,8vw,38px);font-weight:900;line-height:1.12;margin-bottom:10px;text-wrap:balance}
+h1 mark{background:var(--teal-light);color:var(--navy);padding:0 6px;border-radius:6px}
+.lead{font-size:17px;color:var(--muted);margin-bottom:16px}
+.trust{list-style:none;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;font-weight:700;margin-bottom:22px}
+.trust li::before{content:"✓ ";color:var(--teal)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 16px;box-shadow:0 10px 30px rgba(13,59,94,.08)}
+.step{font-size:15px;font-weight:800;margin-bottom:10px}
+.step small{font-weight:500;color:var(--muted)}
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:6px}
+.chip{font:inherit;font-size:14px;font-weight:700;color:var(--navy);background:var(--paper);border:1.5px solid var(--line);border-radius:12px;padding:11px 8px;cursor:pointer;line-height:1.25;transition:border-color .15s var(--ease),background .15s var(--ease)}
+.chip[aria-pressed="true"]{background:var(--teal-light);border-color:var(--teal)}
+.chip:focus-visible,.submit:focus-visible,.wa:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.chip.wide{grid-column:1 / -1}
+.times{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px}
+.divider{height:1px;background:var(--line);margin:16px 0}
+.field{margin-bottom:12px}
+label.f{display:block;font-size:14px;font-weight:700;margin-bottom:5px}
+.req{color:var(--teal)}
+input[type=text],input[type=tel]{width:100%;font:inherit;font-size:16px;color:var(--navy);background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:12px 14px}
+input[type=text]:focus,input[type=tel]:focus{outline:none;border-color:var(--teal)}
+.check{display:flex;gap:9px;align-items:flex-start;font-size:13px;color:var(--muted);margin-bottom:10px;cursor:pointer}
+.check input{margin-top:3px;width:17px;height:17px;accent-color:var(--teal);flex-shrink:0}
+.check a{color:var(--teal)}
+.error{display:none;color:var(--error);font-size:14px;font-weight:700;margin:4px 0 10px}
+.error.show{display:block}
+.submit{width:100%;font:inherit;font-size:18px;font-weight:800;color:#fff;background:var(--navy);border:0;border-radius:12px;padding:15px;cursor:pointer;margin-top:4px}
+.submit:disabled{opacity:.6;cursor:wait}
+.note{text-align:center;font-size:13px;color:var(--muted);margin-top:8px}
+.alt{text-align:center;margin-top:18px;font-size:15px}
+.wa{display:inline-block;margin-top:6px;font-weight:800;color:var(--teal);text-decoration:underline}
+.success{display:none;text-align:center;padding:28px 8px}
+.success.show{display:block}
+.success h2{font-size:30px;font-weight:900;margin-bottom:8px}
+.success p{color:var(--muted);font-size:16px}
+footer{text-align:center;font-size:13px;color:var(--muted);margin-top:26px}
+footer a{color:var(--muted)}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="who">
+    <img src="../assets/aviv-portrait.png" alt="אביב פבל" width="60" height="60">
+    <div><b>אביב פבל</b><span>יועץ משכנתאות פרטי · מתפתחים פיננסית</span></div>
+  </div>
+
+  <div id="formArea">
+    <h1>מה הכי <mark>בוער לכם</mark> עכשיו במשכנתא?</h1>
+    <p class="lead">בחרו נושא, השאירו שם וטלפון, ואני חוזר אליכם אישית לשיחת היכרות קצרה. בלי התחייבות ובלי מכירה.</p>
+    <ul class="trust">
+      <li>לא מקבל עמלה מאף בנק</li>
+      <li>מלווה מהשורש ועד החתימה</li>
+      <li>אני חוזר בעצמי, לא מוקד</li>
+    </ul>
+
+    <form class="card" id="leadForm" novalidate>
+      <div class="step">1. על מה נדבר? <small>(אפשר יותר מאחד)</small></div>
+      <div class="chips" id="topics" role="group" aria-label="נושא השיחה">
+        <button type="button" class="chip" aria-pressed="false" data-interest="new-mortgage">קנייה של דירה</button>
+        <button type="button" class="chip" aria-pressed="false" data-interest="refinance">מחזור משכנתא</button>
+        <button type="button" class="chip" aria-pressed="false" data-interest="mechir-lemishtaken">מחיר למשתכן</button>
+        <button type="button" class="chip" aria-pressed="false" data-interest="loan-consolidation">איחוד הלוואות</button>
+        <button type="button" class="chip" aria-pressed="false" data-interest="renovation">שיפוץ / כל מטרה</button>
+        <button type="button" class="chip" aria-pressed="false" data-interest="self-build">בנייה עצמית</button>
+        <button type="button" class="chip" aria-pressed="false" data-interest="business-mortgage">משכנתא עסקית</button>
+        <button type="button" class="chip" aria-pressed="false" data-interest="reverse-mortgage">משכנתא הפוכה</button>
+        <button type="button" class="chip" aria-pressed="false" data-interest="financial-guidance">ליווי כלכלי</button>
+        <button type="button" class="chip" aria-pressed="false" data-interest="unsure">עוד לא בטוח/ה</button>
+      </div>
+      <div class="error" id="topicError" role="alert">בחרו נושא אחד לפחות</div>
+
+      <div class="divider"></div>
+      <div class="step">2. איך לחזור אליכם?</div>
+      <div class="field">
+        <label class="f" for="firstName">שם פרטי <span class="req">*</span></label>
+        <input type="text" id="firstName" name="firstName" autocomplete="given-name" required>
+      </div>
+      <div class="field">
+        <label class="f" for="phone">טלפון <span class="req">*</span></label>
+        <input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel" dir="ltr" style="text-align:right" placeholder="05X-XXXXXXX" required>
+      </div>
+      <div class="step" style="font-size:14px">מתי הכי נוח שאחזור? <small>(לא חובה)</small></div>
+      <div class="times" id="times" role="group" aria-label="זמן נוח לשיחה">
+        <button type="button" class="chip" aria-pressed="false">בוקר</button>
+        <button type="button" class="chip" aria-pressed="false">צהריים</button>
+        <button type="button" class="chip" aria-pressed="false">ערב</button>
+      </div>
+
+      <label class="check"><input type="checkbox" name="privacy" required><span>קראתי את <a href="../legal.html" target="_blank" rel="noopener">מדיניות הפרטיות</a> ואני מאשר/ת שתחזרו אליי בנוגע לפנייה. <span class="req">*</span></span></label>
+      <label class="check"><input type="checkbox" name="marketing"><span>אשמח לקבל גם טיפים ועדכונים בדוא״ל, SMS או וואטסאפ. לא חובה, ואפשר לבטל בכל עת.</span></label>
+      <div class="error" id="formError" role="alert"></div>
+      <button type="submit" class="submit">חזור אליי ←</button>
+      <p class="note">הפרטים נשארים אצלי. בלי ספאם.</p>
+    </form>
+
+    <p class="alt">מעדיפים לכתוב?<br><a class="wa" href="https://wa.me/972507696147?text=%D7%94%D7%99%D7%99%20%D7%90%D7%91%D7%99%D7%91%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%99%D7%A0%D7%A1%D7%98%D7%92%D7%A8%D7%9D" target="_blank" rel="noopener">שלחו לי הודעה בוואטסאפ</a></p>
+  </div>
+
+  <div class="success" id="success" role="status" tabindex="-1">
+    <h2 id="successTitle">קיבלתי!</h2>
+    <p>אני חוזר אליכם אישית, ונדבר בדיוק על מה שבחרתם.</p>
+  </div>
+
+  <footer><a href="../legal.html">פרטיות ותנאי שימוש</a> · <a href="../accessibility.html">הצהרת נגישות</a></footer>
+</main>
+
+<script>
+const WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbx3endPSXamoNPhEpmLylqRKZTSn2uNfJKwo4UL8hETatywXryKxxe9nHkWbr72ScQE/exec';
+const sourceTag = new URLSearchParams(location.search).get('src') || 'start';
+const topicButtons = Array.from(document.querySelectorAll('#topics .chip'));
+const timeButtons = Array.from(document.querySelectorAll('#times .chip'));
+const topicError = document.getElementById('topicError');
+const formError = document.getElementById('formError');
+
+topicButtons.forEach(function (button) {
+  button.addEventListener('click', function () {
+    button.setAttribute('aria-pressed', String(button.getAttribute('aria-pressed') !== 'true'));
+    topicError.classList.remove('show');
+  });
+});
+timeButtons.forEach(function (button) {
+  button.addEventListener('click', function () {
+    const wasPressed = button.getAttribute('aria-pressed') === 'true';
+    timeButtons.forEach(function (other) { other.setAttribute('aria-pressed', 'false'); });
+    button.setAttribute('aria-pressed', String(!wasPressed));
+  });
+});
+
+function isPressed(button) { return button.getAttribute('aria-pressed') === 'true'; }
+
+document.getElementById('leadForm').addEventListener('submit', function (event) {
+  event.preventDefault();
+  const form = event.target;
+  const chosenTopics = topicButtons.filter(isPressed);
+  const chosenTime = timeButtons.find(isPressed);
+  formError.classList.remove('show');
+
+  if (chosenTopics.length === 0) {
+    topicError.classList.add('show');
+    topicButtons[0].scrollIntoView({ behavior: 'smooth', block: 'center' });
+    return;
+  }
+  const firstName = form.firstName.value.trim();
+  const phoneDigits = form.phone.value.replace(/\D/g, '');
+  if (!firstName || !/^0\d{8,9}$/.test(phoneDigits)) {
+    formError.textContent = 'צריך שם פרטי ומספר טלפון תקין';
+    formError.classList.add('show');
+    return;
+  }
+  if (!form.privacy.checked) {
+    formError.textContent = 'צריך לאשר את מדיניות הפרטיות';
+    formError.classList.add('show');
+    return;
+  }
+
+  const topicNames = chosenTopics.map(function (b) { return b.textContent; }).join(', ');
+  const leadPayload = {
+    firstName: firstName,
+    lastName: '',
+    phone: form.phone.value.trim(),
+    email: '',
+    interest: chosenTime ? topicNames + ' · נוח: ' + chosenTime.textContent : topicNames,
+    consent: form.marketing.checked,
+    source: sourceTag,
+    page: location.href
+  };
+  const submitButton = form.querySelector('.submit');
+  submitButton.disabled = true;
+  // no-cors + text/plain: Apps Script can't answer a CORS preflight; the promise still rejects on a real network failure
+  fetch(WEBHOOK_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(leadPayload) })
+    .then(function () {
+      if (typeof fbq === 'function') { fbq('track', 'Lead', { content_name: chosenTopics[0].dataset.interest }); }
+      document.getElementById('formArea').style.display = 'none';
+      document.getElementById('successTitle').textContent = 'קיבלתי, ' + firstName + '!';
+      const success = document.getElementById('success');
+      success.classList.add('show');
+      success.focus();
+    })
+    .catch(function () {
+      submitButton.disabled = false;
+      formError.textContent = 'השליחה לא עברה. בדקו את החיבור ונסו שוב, או כתבו לי בוואטסאפ.';
+      formError.classList.add('show');
+    });
+});
+</script>
+<script src="../assets/pixel.js" defer></script>
+<script src="../assets/a11y-widget.js" defer></script>
+</body>
+</html>
