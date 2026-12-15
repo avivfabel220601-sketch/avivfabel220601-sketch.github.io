@@ -2,9 +2,15 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://avivfabel.co.il/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://avivfabel.co.il/%D7%99%D7%95%D7%A2%D7%A5-%D7%9E%D7%A9%D7%9B%D7%A0%D7%AA%D7%90%D7%95%D7%AA-%D7%A2%D7%A4%D7%95%D7%9C%D7%94.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
   </url>
   <url>
     <loc>https://avivfabel.co.il/%D7%9E%D7%90%D7%9E%D7%A8%D7%99%D7%9D.html</loc>
