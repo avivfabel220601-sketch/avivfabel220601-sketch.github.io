@@ -62,6 +62,19 @@ input[type=text]:focus,input[type=tel]:focus{outline:none;border-color:var(--tea
 .success.show{display:block}
 .success h2{font-size:30px;font-weight:900;margin-bottom:8px}
 .success p{color:var(--muted);font-size:16px}
+.calc{margin-top:22px}
+.calc h2{font-size:20px;font-weight:900;margin-bottom:4px}
+.calc .sub{font-size:14px;color:var(--muted);margin-bottom:14px}
+.calc-fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.calc-fields .field:first-child{grid-column:1 / -1}
+.calc input{width:100%;font:inherit;font-size:16px;color:var(--navy);background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:12px 14px}
+.calc input:focus{outline:none;border-color:var(--teal)}
+.calc-result{background:var(--teal-light);border-radius:12px;padding:14px;text-align:center;margin-top:4px}
+.calc-result span{display:block;font-size:14px;font-weight:700}
+.calc-result strong{display:block;font-size:32px;font-weight:900;line-height:1.2}
+.calc-result small{display:block;font-size:13px;margin-top:2px}
+.calc .note{margin-top:10px}
+.calc-cta{display:block;text-align:center;margin-top:10px;font-weight:800;color:var(--teal)}
 footer{text-align:center;font-size:13px;color:var(--muted);margin-top:26px}
 footer a{color:var(--muted)}
 </style>
@@ -123,6 +136,32 @@ footer a{color:var(--muted)}
     </form>
 
     <p class="alt">מעדיפים לכתוב?<br><a class="wa" href="https://wa.me/972507696147?text=%D7%94%D7%99%D7%99%20%D7%90%D7%91%D7%99%D7%91%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%99%D7%A0%D7%A1%D7%98%D7%92%D7%A8%D7%9D" target="_blank" rel="noopener">שלחו לי הודעה בוואטסאפ</a></p>
+
+    <section class="card calc" aria-labelledby="calcTitle">
+      <h2 id="calcTitle">כמה תשלמו בחודש?</h2>
+      <p class="sub">מחשבון קצר: שנו את המספרים, והחישוב מתעדכן מיד.</p>
+      <div class="calc-fields">
+        <div class="field">
+          <label class="f" for="calcAmount">סכום המשכנתא (₪)</label>
+          <input type="text" id="calcAmount" inputmode="numeric" dir="ltr" style="text-align:right" value="1,000,000">
+        </div>
+        <div class="field">
+          <label class="f" for="calcYears">תקופה (שנים)</label>
+          <input type="text" id="calcYears" inputmode="numeric" dir="ltr" style="text-align:right" value="25">
+        </div>
+        <div class="field">
+          <label class="f" for="calcRate">ריבית שנתית (%)</label>
+          <input type="text" id="calcRate" inputmode="decimal" dir="ltr" style="text-align:right" value="4.5">
+        </div>
+      </div>
+      <div class="calc-result" aria-live="polite">
+        <span>החזר חודשי משוער</span>
+        <strong id="calcPayment">—</strong>
+        <small id="calcInterest"></small>
+      </div>
+      <p class="note">חישוב לפי לוח שפיצר, בלי הצמדה למדד ובלי שינויי ריבית. להמחשה בלבד.</p>
+      <a class="calc-cta" href="#leadForm">רוצים לדעת כמה תשלמו באמת? השאירו פרטים ↑</a>
+    </section>
   </div>
 
   <div class="success" id="success" role="status" tabindex="-1">
@@ -211,6 +250,38 @@ document.getElementById('leadForm').addEventListener('submit', function (event) 
       formError.classList.add('show');
     });
 });
+
+const calcAmount = document.getElementById('calcAmount');
+const calcYears = document.getElementById('calcYears');
+const calcRate = document.getElementById('calcRate');
+const calcPayment = document.getElementById('calcPayment');
+const calcInterest = document.getElementById('calcInterest');
+const shekel = new Intl.NumberFormat('he-IL', { maximumFractionDigits: 0 });
+
+function updateCalculator() {
+  const principal = Number(calcAmount.value.replace(/\D/g, ''));
+  const months = Number(calcYears.value.replace(/\D/g, '')) * 12;
+  const monthlyRate = parseFloat(calcRate.value.replace(',', '.')) / 100 / 12;
+  if (!principal || !months || months > 600 || !(monthlyRate >= 0)) {
+    calcPayment.textContent = '—';
+    calcInterest.textContent = '';
+    return;
+  }
+  const payment = monthlyRate === 0
+    ? principal / months
+    : principal * monthlyRate / (1 - Math.pow(1 + monthlyRate, -months));
+  calcPayment.textContent = '₪' + shekel.format(payment);
+  calcInterest.textContent = 'סך הכול ריבית לאורך התקופה: ₪' + shekel.format(payment * months - principal);
+}
+
+[calcAmount, calcYears, calcRate].forEach(function (input) {
+  input.addEventListener('input', updateCalculator);
+});
+calcAmount.addEventListener('blur', function () {
+  const digits = calcAmount.value.replace(/\D/g, '');
+  if (digits) { calcAmount.value = Number(digits).toLocaleString('en-US'); }
+});
+updateCalculator();
 </script>
 <script src="../assets/pixel.js" defer></script>
 <script src="../assets/a11y-widget.js" defer></script>
