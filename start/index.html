@@ -94,31 +94,6 @@ footer a{color:var(--muted)}
     </ul>
 
     <form class="card" id="leadForm" novalidate>
-      <div class="calc" role="group" aria-labelledby="calcTitle">
-        <h2 id="calcTitle">כמה תשלמו בחודש?</h2>
-        <p class="sub">מחשבון קצר: שנו את המספרים, והחישוב מתעדכן מיד.</p>
-        <div class="calc-fields">
-          <div class="field">
-            <label class="f" for="calcAmount">סכום המשכנתא (₪)</label>
-            <input type="text" id="calcAmount" inputmode="numeric" dir="ltr" style="text-align:right" value="1,000,000">
-          </div>
-          <div class="field">
-            <label class="f" for="calcYears">תקופה (שנים)</label>
-            <input type="text" id="calcYears" inputmode="numeric" dir="ltr" style="text-align:right" value="25">
-          </div>
-          <div class="field">
-            <label class="f" for="calcRate">ריבית שנתית (%)</label>
-            <input type="text" id="calcRate" inputmode="decimal" dir="ltr" style="text-align:right" value="4.5">
-          </div>
-        </div>
-        <div class="calc-result" aria-live="polite">
-          <span>החזר חודשי משוער</span>
-          <strong id="calcPayment">—</strong>
-          <small id="calcInterest"></small>
-        </div>
-        <p class="note">חישוב לפי לוח שפיצר, בלי הצמדה למדד ובלי שינויי ריבית. להמחשה בלבד.</p>
-      </div>
-      <div class="divider"></div>
       <div class="step">1. על מה נדבר? <small>(אפשר יותר מאחד)</small></div>
       <div class="chips" id="topics" role="group" aria-label="נושא השיחה">
         <button type="button" class="chip" aria-pressed="false" data-interest="new-mortgage">קנייה של דירה</button>
@@ -159,6 +134,31 @@ footer a{color:var(--muted)}
     </form>
 
     <p class="alt">מעדיפים לכתוב?<br><a class="wa" href="https://wa.me/972507696147?text=%D7%94%D7%99%D7%99%20%D7%90%D7%91%D7%99%D7%91%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%99%D7%A0%D7%A1%D7%98%D7%92%D7%A8%D7%9D" target="_blank" rel="noopener">שלחו לי הודעה בוואטסאפ</a></p>
+
+    <div class="card calc" role="group" style="margin-top:22px" aria-labelledby="calcTitle">
+      <h2 id="calcTitle">רוצים קודם לחשב?</h2>
+      <p class="sub">מחשבון קצר: שנו את המספרים, והחישוב מתעדכן מיד.</p>
+      <div class="calc-fields">
+        <div class="field">
+          <label class="f" for="calcAmount">סכום המשכנתא (₪)</label>
+          <input type="text" id="calcAmount" inputmode="numeric" dir="ltr" style="text-align:right" value="1,000,000">
+        </div>
+        <div class="field">
+          <label class="f" for="calcYears">תקופה (שנים)</label>
+          <input type="text" id="calcYears" inputmode="numeric" dir="ltr" style="text-align:right" value="25">
+        </div>
+        <div class="field">
+          <label class="f" for="calcRate">ריבית שנתית (%)</label>
+          <input type="text" id="calcRate" inputmode="decimal" dir="ltr" style="text-align:right" value="4.5">
+        </div>
+      </div>
+      <div class="calc-result" aria-live="polite">
+        <span>החזר חודשי משוער</span>
+        <strong id="calcPayment">—</strong>
+        <small id="calcInterest"></small>
+      </div>
+      <p class="note">חישוב לפי לוח שפיצר, בלי הצמדה למדד ובלי שינויי ריבית. להמחשה בלבד.</p>
+    </div>
   </div>
 
   <div class="success" id="success" role="status" tabindex="-1">
@@ -273,10 +273,6 @@ function updateCalculator() {
 
 [calcAmount, calcYears, calcRate].forEach(function (input) {
   input.addEventListener('input', updateCalculator);
-  // the calculator lives inside the lead form; Enter here must not submit it
-  input.addEventListener('keydown', function (event) {
-    if (event.key === 'Enter') { event.preventDefault(); }
-  });
 });
 calcAmount.addEventListener('blur', function () {
   const digits = calcAmount.value.replace(/\D/g, '');
