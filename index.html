@@ -431,6 +431,7 @@ footer{background:var(--navy);border-top:none}
       "telephone": "+972-50-769-6147",
       "url": "https://avivfabel.co.il/",
       "worksFor": { "@id": "https://avivfabel.co.il/#business" },
+      "memberOf": { "@type": "Organization", "name": "התאחדות יועצי המשכנתאות" },
       "sameAs": ["https://www.instagram.com/avivfabel/", "https://www.facebook.com/profile.php?id=61592819542885"],
       "knowsAbout": ["משכנתאות", "מחזור משכנתא", "מחיר למשתכן", "ליווי כלכלי", "תמהיל משכנתא", "איחוד הלוואות"],
       "knowsLanguage": { "@type": "Language", "name": "Hebrew", "alternateName": "he" }
@@ -797,6 +798,7 @@ footer{background:var(--navy);border-top:none}
     </div>
     <div class="about-body">
       <p>אני אביב — יועץ משכנתאות פרטי, ומקצר לכם: לא מוכר לכם שום דבר, לא מקבל עמלה מאף בנק, ולא בונה לכם תוכנית מהמדף. אני רואה אתכם, לא את התיק שלכם.</p>
+      <p>שנתיים וחצי במקצוע, מוסמך כיועץ משכנתאות וכיועץ כלכלי, וחבר בהתאחדות יועצי המשכנתאות.</p>
       <p>אני לא כאן למכור לכם מוצר של בנק מסוים. אני יועץ משכנתא <b>פרטי</b> — מה שאומר שאני עובד בשבילכם, לא בשביל שום גורם אחר.</p>
       <p>אני מאמין שאי אפשר להסתכל על משכנתא בנפרד מהתמונה הכלכלית הרחבה יותר של הבית — התקציב, ההחלטות, לאן הכסף הולך בכל חודש. הכל מחובר — ולכן אני מלווה מהשורש, לא רק מסתכל על הריבית הכי נמוכה.</p>
       <p>המשרד שלי בעפולה, ברחוב התוכנה 4. אני מלווה לקוחות מעפולה, עמק יזרעאל, מגדל העמק, נוף הגליל, בית שאן וטבריה. <a href="יועץ-משכנתאות-עפולה.html" style="color:var(--teal);text-decoration:underline">ייעוץ משכנתאות בעפולה</a></p>
@@ -1047,6 +1049,7 @@ document.getElementById('leadForm').addEventListener('submit', function (e) {
   fetch(WEBHOOK_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(data) })
     .then(function () {
       if (typeof fbq === 'function') { fbq('track', 'Lead', { content_name: activeChip.dataset.interest, currency: 'ILS' }); }
+      if (typeof gtag === 'function') { gtag('event', 'generate_lead', { lead_source: 'home' }); }
       form.style.display = 'none';
       document.getElementById('contactChips').style.display = 'none';
       document.querySelector('.chip-group-label').style.display = 'none';

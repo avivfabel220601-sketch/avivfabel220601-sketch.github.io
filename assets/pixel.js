@@ -5,9 +5,22 @@
     fbq('track', 'PageView');
   }
 
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function () { dataLayer.push(arguments); };
+  gtag('js', new Date());
+  gtag('config', 'G-3V0R5RJK2P');
+  const googleTag = document.createElement('script');
+  googleTag.async = true;
+  googleTag.src = 'https://www.googletagmanager.com/gtag/js?id=G-3V0R5RJK2P';
+  document.head.appendChild(googleTag);
+
   // Contact with the page title tells us which article produced the WhatsApp lead.
   document.addEventListener('click', function (event) {
     const whatsappLink = event.target.closest('a[href*="wa.me/"]');
-    if (whatsappLink) fbq('track', 'Contact', { content_name: document.title });
+    if (whatsappLink) {
+      fbq('track', 'Contact', { content_name: document.title });
+      gtag('event', 'contact_whatsapp');
+    }
+    if (event.target.closest('a[href^="tel:"]')) gtag('event', 'contact_phone');
   });
 })();
