@@ -12,12 +12,12 @@
 <meta property="og:locale" content="he_IL">
 <meta property="og:title" content="יועץ משכנתאות בעפולה והעמקים | אביב פבל">
 <meta property="og:description" content="יועץ משכנתא פרטי, בלי ניגוד אינטרסים. משכנתא, מחזור וליווי כלכלי — באותה שיחה.">
-<meta property="og:image" content="https://avivfabel.co.il/assets/aviv-portrait.png">
+<meta property="og:image" content="https://avivfabel.co.il/assets/share.jpg">
 <meta property="og:url" content="https://avivfabel.co.il/">
 <meta property="og:site_name" content="אביב פבל יועץ משכנתאות">
 <meta name="twitter:card" content="summary_large_image">
 
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect rx='20' width='100' height='100' fill='%230D3B5E'/><text x='50' y='68' text-anchor='middle' font-size='55'>🌱</text></svg>">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://connect.facebook.net">
@@ -383,7 +383,7 @@ footer{background:var(--navy);border-top:none}
       "image": "https://avivfabel.co.il/assets/aviv-portrait.png",
       "logo": "https://avivfabel.co.il/assets/aviv-portrait.png",
       "telephone": "+972-50-769-6147",
-      "sameAs": ["https://www.instagram.com/avivfabel/", "https://www.facebook.com/profile.php?id=61592819542885"],
+      "sameAs": ["https://www.instagram.com/avivfabel/", "https://www.facebook.com/profile.php?id=61592819542885", "https://maps.google.com/?cid=2387684947274010885"],
       "priceRange": "₪₪",
       "currenciesAccepted": "ILS",
       "founder": { "@id": "https://avivfabel.co.il/#aviv" },
@@ -532,7 +532,7 @@ footer{background:var(--navy);border-top:none}
 <section class="hero">
   <div class="wrap hero-inner">
     <div class="hero-text">
-      <div class="hero-badge hero-reveal"><img class="hero-badge-face" src="assets/aviv-portrait.png" alt="" width="34" height="34"><svg class="icon" width="15" height="15" viewBox="0 0 24 24"><use href="#i-leaf"></use></svg> אביב פבל, יועץ משכנתאות פרטי בעפולה</div>
+      <div class="hero-badge hero-reveal"><img class="hero-badge-face" src="assets/aviv-portrait-small.webp" alt="" width="34" height="34"><svg class="icon" width="15" height="15" viewBox="0 0 24 24"><use href="#i-leaf"></use></svg> אביב פבל, יועץ משכנתאות פרטי בעפולה</div>
       <h1 class="hero-reveal">יש לכם משכנתא?<br>יש סיכוי טוב שאתם משלמים עליה <span class="gr">יותר ממה שחשבתם.</span></h1>
       <p class="hero-p hero-reveal">רוב היועצים רואים ריבית. אני מסתכל גם על התקציב של הבית, גם על ההחלטות הכלכליות הגדולות, וגם על החיים שיש לכם מסביב למספר החודשי.</p>
 
@@ -582,7 +582,7 @@ footer{background:var(--navy);border-top:none}
         <text x="30" y="418">תקציב</text>
       </svg>
       <div class="hero-frame">
-        <img src="assets/aviv-portrait.png" alt="אביב פבל, יועץ משכנתאות פרטי" loading="eager">
+        <img src="assets/aviv-portrait.webp" alt="אביב פבל, יועץ משכנתאות פרטי" width="564" height="815" loading="eager">
       </div>
       <div class="hero-chip">
         <div class="hero-chip-icon"><svg class="icon" width="22" height="22" viewBox="0 0 24 24"><use href="#i-handshake"></use></svg></div>
@@ -792,7 +792,7 @@ footer{background:var(--navy);border-top:none}
 <section class="about" id="about">
   <div class="wrap about-inner">
     <div class="about-lede">
-      <img class="about-avatar" src="assets/aviv-portrait.png" alt="אביב פבל" loading="lazy">
+      <img class="about-avatar" src="assets/aviv-portrait-small.webp" width="88" height="88" alt="אביב פבל" loading="lazy">
       <h2>יועץ פרטי.<br>לא עוד איש מכירות</h2>
     </div>
     <div class="about-body">
@@ -836,20 +836,20 @@ footer{background:var(--navy);border-top:none}
       <form id="leadForm" class="lead-form">
         <div class="form-grid" style="margin-top:20px">
           <div class="form-group">
-            <label class="form-label">שם פרטי <span class="req">*</span></label>
-            <input class="form-input" type="text" name="firstName" placeholder="הכניסו שם פרטי" required>
+            <label class="form-label" for="firstName">שם פרטי <span class="req">*</span></label>
+            <input class="form-input" type="text" id="firstName" name="firstName" placeholder="הכניסו שם פרטי" required>
           </div>
           <div class="form-group">
-            <label class="form-label">שם משפחה <span class="req">*</span></label>
-            <input class="form-input" type="text" name="lastName" placeholder="הכניסו שם משפחה" required>
+            <label class="form-label" for="lastName">שם משפחה (לא חובה)</label>
+            <input class="form-input" type="text" id="lastName" name="lastName" placeholder="הכניסו שם משפחה">
           </div>
           <div class="form-group">
-            <label class="form-label">טלפון נייד <span class="req">*</span></label>
-            <input class="form-input" type="tel" name="phone" placeholder="05X-XXXXXXX" required dir="ltr" style="text-align:right">
+            <label class="form-label" for="phone">טלפון נייד <span class="req">*</span></label>
+            <input class="form-input" type="tel" id="phone" name="phone" placeholder="05X-XXXXXXX" required dir="ltr" style="text-align:right">
           </div>
           <div class="form-group">
-            <label class="form-label">כתובת מייל <span class="req">*</span></label>
-            <input class="form-input" type="email" name="email" placeholder="your@email.com" required dir="ltr" style="text-align:right">
+            <label class="form-label" for="email">כתובת מייל (לא חובה)</label>
+            <input class="form-input" type="email" id="email" name="email" placeholder="your@email.com" dir="ltr" style="text-align:right">
           </div>
         </div>
         <label class="consent-row">
@@ -860,6 +860,7 @@ footer{background:var(--navy);border-top:none}
           <input type="checkbox" name="consent">
           <span>אשמח לקבל גם עדכונים וטיפים ("דבר פרסומת") בדוא״ל, SMS או וואטסאפ, בהתאם לסעיף 30א לחוק התקשורת. לא חובה, ואפשר לבטל בכל עת.</span>
         </label>
+        <div class="chip-error" id="sendError" role="alert">השליחה לא עברה. בדקו את החיבור ונסו שוב, או כתבו לי בוואטסאפ.</div>
         <button type="submit" class="form-submit">לשליחת הפרטים ←</button>
         <div class="form-note">הפרטים מאובטחים. בלי ספאם. אני אחזור אליכם אישית.</div>
       </form>
@@ -904,6 +905,7 @@ footer{background:var(--navy);border-top:none}
     <div class="footer-copy">
       © אביב פבל יועץ משכנתאות · ליווי מלא עד חתימה בבנק<br>
       התוכנה 4, עפולה · <a href="יועץ-משכנתאות-עפולה.html">יועץ משכנתאות בעפולה</a><br>
+      <a href="מחזור-משכנתא-מתי-כדאי.html">מחזור משכנתא: מתי כדאי</a> · <a href="הון-עצמי-למשכנתא-כמה-צריך.html">כמה הון עצמי צריך</a> · <a href="אישור-עקרוני-למשכנתא-כמה-זמן-תקף.html">אישור עקרוני</a><br>
       <a href="legal.html">פרטיות ותנאי שימוש</a> · <a href="accessibility.html">הצהרת נגישות</a>
     </div>
   </div>
@@ -1037,13 +1039,24 @@ document.getElementById('leadForm').addEventListener('submit', function (e) {
     page: window.location.href
   };
   var WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbx3endPSXamoNPhEpmLylqRKZTSn2uNfJKwo4UL8hETatywXryKxxe9nHkWbr72ScQE/exec';
-  // text/plain avoids a CORS preflight that Google Apps Script Web Apps can't answer; body is still JSON, parsed manually server-side
-  fetch(WEBHOOK_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(data) });
-  if (typeof fbq === 'function') { fbq('track', 'Lead', { content_name: activeChip.dataset.interest, currency: 'ILS' }); }
-  form.style.display = 'none';
-  document.getElementById('contactChips').style.display = 'none';
-  document.querySelector('.chip-group-label').style.display = 'none';
-  document.getElementById('formSuccess').classList.add('active');
+  var submitButton = form.querySelector('.form-submit');
+  var sendError = document.getElementById('sendError');
+  sendError.classList.remove('show');
+  submitButton.disabled = true;
+  // no-cors + text/plain: Apps Script can't answer a CORS preflight; the promise still rejects on a real network failure
+  fetch(WEBHOOK_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(data) })
+    .then(function () {
+      if (typeof fbq === 'function') { fbq('track', 'Lead', { content_name: activeChip.dataset.interest, currency: 'ILS' }); }
+      form.style.display = 'none';
+      document.getElementById('contactChips').style.display = 'none';
+      document.querySelector('.chip-group-label').style.display = 'none';
+      document.getElementById('formSuccess').classList.add('active');
+    })
+    .catch(function () {
+      submitButton.disabled = false;
+      sendError.classList.add('show');
+    });
+
 });
 </script>
 
